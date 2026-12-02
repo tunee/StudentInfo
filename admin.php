@@ -34,6 +34,7 @@ $user = requireAdmin($db);
             </div>
             <div class="panel-head"><a class="button primary" href="admission.php?review=1">Review applications</a></div>
         </section>
+        <section class="panel"><div class="panel-head"><h2>Manage courses</h2><p>Create and maintain the course catalogue.</p></div><div class="panel-head"><a class="button primary" href="courses.php">Manage courses</a></div></section>
         <section class="panel">
             <div class="panel-head">
                 <h2>Manage users</h2>

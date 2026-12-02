@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/auth.php';
 $user = requireAdmin($db);
+require __DIR__ . '/course-schema.php';
 $errors = []; $username = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf();
@@ -25,10 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($id === (int)$user['id']) {
             $errors[] = 'You cannot remove your own account.';
         } else {
-            $stmt = $db->prepare('DELETE FROM users WHERE id = ?');
+            $stmt = $db->prepare('DELETE FROM users WHERE id = ? AND NOT EXISTS (SELECT 1 FROM course_registrations WHERE user_id = users.id)');
             $stmt->execute([$id]);
             if ($stmt->rowCount() === 0) {
-                $errors[] = 'That account no longer exists.';
+                $errors[] = 'That account no longer exists or has course registrations. The user must withdraw before the account can be removed.';
             } else {
                 $_SESSION['notice'] = 'User removed.';
                 header('Location: users.php');

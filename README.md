@@ -16,3 +16,6 @@ Enter a username and a password of at least 12 bytes when prompted. The password
 The application stores its data in students.sqlite; the project directory must be writable by PHP. Back up this file to preserve records and accounts. This application is intended for local use or a trusted environment.
 
 Signed-in users can submit admission applications from the directory and see their own submissions. Administrators can review submissions from the dashboard. Programme names are entered by applicants; there is no programme catalogue.
+
+Administrators can manage the course catalogue from the dashboard. Signed-in users can register for courses and withdraw on the course registration page. A course cannot be deleted while it has registrations. The catalogue is separate from existing directory course names and admission programmes.
+Users must withdraw from their courses before an administrator can remove their account.
